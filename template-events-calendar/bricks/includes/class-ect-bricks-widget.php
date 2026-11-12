@@ -286,7 +286,7 @@ class ECT_Bricks_Widget extends \Bricks\Element {
 		echo '<div class="' . esc_attr( $list_class ) . '">';
 
 		foreach ( $events as $event_post ) {
-			if ( ! $event_post instanceof \WP_Post ) {
+			if ( ! ( $event_post instanceof \WP_Post ) || 'publish' !== $event_post->post_status || post_password_required( $event_post->ID ) ) {
 				continue;
 			}
 

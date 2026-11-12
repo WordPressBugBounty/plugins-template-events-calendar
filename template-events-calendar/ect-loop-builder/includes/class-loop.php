@@ -85,12 +85,28 @@ class ELB_Loop { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.No
 		$layout         = ELB_Layout_Hooks::resolve( $attrs, is_array( $section_block ) ? $section_block : null );
 		while ( $query->have_posts() ) {
 			$query->the_post();
-			$cards_html .= $layout->before_card( (int) get_the_ID() );
+			$post = get_post();
+			if ( ! ( $post instanceof WP_Post ) || 'publish' !== $post->post_status || post_password_required( $post ) ) {
+				continue;
+			}
+			$cards_html .= $layout->before_card( (int) $post->ID );
 			$cards_html .= self::render_event_card( $card_templates, $layout );
 		}
 		$json_ld = '';
 		if ( $query->posts && class_exists( 'Tribe__Events__JSON_LD__Event' ) ) {
-			$json_ld = Tribe__Events__JSON_LD__Event::instance()->get_markup( $query->posts );
+			$public_posts = array_values(
+				array_filter(
+					(array) $query->posts,
+					static function ( $post ) {
+						return ( $post instanceof WP_Post )
+							&& 'publish' === $post->post_status
+							&& ! post_password_required( $post );
+					}
+				)
+			);
+			if ( $public_posts ) {
+				$json_ld = Tribe__Events__JSON_LD__Event::instance()->get_markup( $public_posts );
+			}
 		}
 		wp_reset_postdata();
 

@@ -274,6 +274,7 @@
           "description": "Add the Events block in the WordPress editor and pick Monthly Agenda or Minimal List.",
           "feature": "advanced layouts, styles & filters",
           "videoId": "53a8fLTC1bY",
+          "videoIdPro": "yN6NTG44MAc",
           "steps": [
             "Add new or edit a page in the Block Editor to display events.",
             "Search for <strong>Events Loop Builder</strong> in the Block Editor and add it to your page.",

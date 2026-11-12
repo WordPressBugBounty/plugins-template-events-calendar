@@ -152,7 +152,11 @@ class ELB_REST_Events { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlo
 		}
 		while ( $query && $query->have_posts() ) {
 			$query->the_post();
-			$events[] = ELB_Event_Editor_Data::format_event_for_editor( get_the_ID() );
+			$post = get_post();
+			if ( ! ( $post instanceof WP_Post ) || 'publish' !== $post->post_status || post_password_required( $post ) ) {
+				continue;
+			}
+			$events[] = ELB_Event_Editor_Data::format_event_for_editor( (int) $post->ID );
 		}
 		wp_reset_postdata();
 

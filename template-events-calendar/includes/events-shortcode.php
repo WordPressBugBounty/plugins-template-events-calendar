@@ -86,6 +86,9 @@ class EventsShortcode {
 			$i                     = 0;
 
 			foreach ( $all_events as $post ) {
+				if ( ! ( $post instanceof WP_Post ) || 'publish' !== $post->post_status || post_password_required( $post->ID ) ) {
+					continue;
+				}
 				setup_postdata( $post );
 				$events_html .= $this->render_event_item(
 					$post,

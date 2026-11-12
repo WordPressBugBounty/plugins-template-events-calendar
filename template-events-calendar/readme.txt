@@ -5,7 +5,7 @@ Tags: the events calendar, shortcode, event, calendar, event calendar
 Requires at least: 5.9.0
 Tested up to: 7.1.4
 Requires PHP: 7.4
-Stable tag: 3.0.0
+Stable tag: 3.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -423,6 +423,9 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 
 == Changelog ==
+
+= Version 3.0.1 | 12 Nov 2026 =
+* Improved: Password-protected event visibility handling in shortcode, Bricks, and Events Loop Builder layouts.
 
 = Version 3.0.0 | 04 Nov 2026 =
 * New: Introduced the Events Loop Builder, a block-based builder for creating custom event layouts in the WordPress block editor.

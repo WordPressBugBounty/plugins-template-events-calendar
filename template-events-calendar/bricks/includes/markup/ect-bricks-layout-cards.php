@@ -696,6 +696,10 @@ if ( ! class_exists( 'ECT_Bricks_Layout_Shell', false ) ) {
 				return '';
 			}
 
+			if ( 'publish' !== $post->post_status || post_password_required( $post->ID ) ) {
+				return '';
+			}
+
 			$post_id      = (int) $post->ID;
 			static $cache = array();
 			if ( $post_id > 0 && array_key_exists( $post_id, $cache ) ) {

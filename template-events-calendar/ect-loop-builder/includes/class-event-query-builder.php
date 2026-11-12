@@ -106,6 +106,7 @@ class ELB_Event_Query_Builder { // phpcs:ignore WordPress.NamingConventions.Pref
 		$this->args = [
 			'post_type'      => 'tribe_events',
 			'post_status'    => 'publish',
+			'has_password'   => false,
 			'posts_per_page' => self::per_page( $this->attrs ),
 			'orderby'        => 'event_date',
 			'order'          => $order,
