@@ -23,7 +23,7 @@ final class ELB_Assets { // phpcs:ignore WordPress.NamingConventions.PrefixAllGl
 
 	/**
 	 * Inline bootstrap that sets one entry of the plugin's single browser namespace,
-	 * window.elb = { blocksInfo, editor, share } (read in JS through source/elb-globals.js).
+	 * window.elb = { blocksInfo, editor, share, layoutStyles } (read in JS through source/elb-globals.js).
 	 *
 	 * @param string              $key  Namespace entry (camelCase).
 	 * @param array<string,mixed> $data Data to expose.
@@ -42,6 +42,11 @@ final class ELB_Assets { // phpcs:ignore WordPress.NamingConventions.PrefixAllGl
 		self::register_editor_assets();
 		self::register_layout_block_assets();
 		self::register_frontend_assets();
+		wp_add_inline_script(
+			'elb-editor',
+			self::global_script( 'layoutStyles', self::editor_layout_style_data() ),
+			'before'
+		);
 	}
 
 	/**
@@ -163,7 +168,49 @@ final class ELB_Assets { // phpcs:ignore WordPress.NamingConventions.PrefixAllGl
 	}
 
 	/**
-	 * Enqueue layout-block frontend styles in the editor canvas only.
+	 * Layout stylesheet URLs and card classes the editor script uses when a layout is inserted.
+	 *
+	 * @return array<string,array{url:string,classes:string[]}>
+	 */
+	private static function editor_layout_style_data(): array {
+		$layouts = [];
+		foreach ( ELB_Layout_Styles::LAYOUT_STYLES as $key => $classes ) {
+			$url = self::style_url( 'elb-layout-' . $key );
+			if ( '' === $url ) {
+				continue;
+			}
+			$layouts[ $key ] = [
+				'url'     => $url,
+				'classes' => array_values( $classes ),
+			];
+		}
+		return $layouts;
+	}
+
+	/**
+	 * Public URL for a registered stylesheet, including its version.
+	 *
+	 * @param string $handle Registered style handle.
+	 */
+	private static function style_url( string $handle ): string {
+		$style = wp_styles()->query( $handle, 'registered' );
+		if ( ! $style || empty( $style->src ) ) {
+			return '';
+		}
+		$src = (string) $style->src;
+		if ( ! preg_match( '#^(https?:)?//#', $src ) ) {
+			$src = site_url( $src );
+		}
+		if ( ! empty( $style->ver ) ) {
+			$src = add_query_arg( 'ver', $style->ver, $src );
+		}
+		return $src;
+	}
+
+	/**
+	 * Enqueue shared canvas styles in the editor. Layout files load only for
+	 * layouts already saved on the post; a layout inserted in this session is
+	 * added by the editor bundle.
 	 *
 	 * @return void
 	 */
@@ -174,7 +221,10 @@ final class ELB_Assets { // phpcs:ignore WordPress.NamingConventions.PrefixAllGl
 
 		wp_enqueue_style( 'elb-layout-blocks' );
 		wp_enqueue_style( 'elb-frontend' );
-		ELB_Layout_Styles::enqueue_all_layout_styles();
+		$post = get_post();
+		if ( $post instanceof WP_Post ) {
+			ELB_Layout_Styles::enqueue_layouts_in_content( (string) $post->post_content );
+		}
 	}
 
 	/**

@@ -329,7 +329,7 @@ if (! class_exists('ECTSettings')) {
 							array(
 								'title'   => 'Default Shortcode',
 								'type'    => 'heading',
-								'content' => '<code>[events-calendar-templates category="all" template="default" style="style-1" date_format="default" start_date="" end_date="" limit="10" order="ASC" hide-venue="no" socialshare="no" time="future"]</code>',
+								'content' => '<div class="ect-attr-code"><button type="button" class="ect-attr-copy">Copy</button><code><span>[events-calendar-templates</span> <span>category="all"</span> <span>template="default"</span> <span>style="style-1"</span> <span>date_format="default"</span> <span>start_date=""</span> <span>end_date=""</span> <span>limit="10"</span> <span>order="ASC"</span> <span>hide-venue="no"</span> <span>socialshare="no"</span> <span>time="future"]</span></code><p class="ect-attr-note">Copy this shortcode, then change a value using the list below.</p></div>',
 							),
 							array(
 								'type'     => 'callback',
@@ -653,16 +653,208 @@ if (! class_exists('ECTSettings')) {
 function ect_shortcode_attr() {
     ?>
     <style>
-        table.ect-shortcodes-tbl {
-            margin: auto;
-            width: 50%;
-        }
-        table.ect-shortcodes-tbl tr td {
-            padding: 15px;
-        }
+      .csf-field-heading:has(.ect-attr-code){
+        background:#fff;
+        font-size:14px;
+        font-weight:400;
+        color:#1d2327;
+        padding-bottom:10px;
+      }
+      .csf-field-heading:has(.ect-attr-code) + .csf-field{
+        padding-top:12px;
+      }
+      .csf-field-heading:has(.ect-attr-code) .csf-title,
+      .csf-field-heading:has(.ect-attr-code) .csf-fieldset{
+        float:none;
+        width:100%;
+      }
+      .csf-field-heading:has(.ect-attr-code) .csf-title{
+        margin:0 0 10px;
+      }
+      .csf-field-heading:has(.ect-attr-code) .csf-title h4{
+        margin:0;
+        font-size:15px;
+        font-weight:600;
+        color:#1d2327;
+      }
+      .ect-attr-code{position:relative;margin:0 0 8px}
+      .ect-attr-copy{
+        position:absolute;
+        top:8px;
+        right:8px;
+        z-index:1;
+        margin:0;
+        padding:2px 10px;
+        border:1px solid #2271b1;
+        border-radius:3px;
+        background:#fff;
+        color:#2271b1;
+        font-size:12px;
+        line-height:1.7;
+        cursor:pointer;
+      }
+      .ect-attr-copy:hover,
+      .ect-attr-copy:focus{
+        background:#2271b1;
+        color:#fff;
+      }
+      .ect-attr-copy.is-copied{
+        border-color:#00a32a;
+        background:#fff;
+        color:#00a32a;
+      }
+      .ect-attr-code code{
+        display:block;
+        box-sizing:border-box;
+        width:100%;
+        margin:0;
+        padding:14px 78px 14px 16px;
+        overflow-x:auto;
+        white-space:pre-wrap;
+        overflow-wrap:normal;
+        border:1px solid #dcdcde;
+        border-left:3px solid #2271b1;
+        border-radius:4px;
+        background:#f6f7f7;
+        color:#1d2327;
+        font-family:Consolas,Monaco,monospace;
+        font-size:12.5px;
+        line-height:1.7;
+      }
+      .ect-attr-code code span{
+        white-space:nowrap;
+      }
+      .ect-attr-note{
+        margin:4px 0 0;
+        color:#646970;
+        font-size:13px;
+        line-height:1.5;
+      }
+      h3.ect-attr-title{
+        margin:18px 0 10px;
+        font-size:15px;
+        font-weight:600;
+        color:#1d2327;
+      }
+      table.ect-shortcodes-tbl{
+        width:100% !important;
+        margin:0 0 28px !important;
+        text-align:left !important;
+        border-collapse:collapse !important;
+        border:1px solid #dcdcde !important;
+        background:#fff;
+      }
+      table.ect-shortcodes-tbl th,
+      table.ect-shortcodes-tbl td{
+        border:1px solid #dcdcde !important;
+        text-align:left !important;
+        vertical-align:top;
+        padding:12px 14px !important;
+      }
+      table.ect-shortcodes-tbl th{
+        background:#f6f7f7;
+        font-size:13px;
+        font-weight:600;
+        color:#1d2327;
+      }
+      table.ect-shortcodes-tbl td:first-child{
+        width:180px;
+        background:#fbfbfc;
+        color:#1d2327;
+        font-family:Consolas,Monaco,monospace;
+        font-size:12.5px;
+        font-weight:600;
+        white-space:nowrap;
+      }
+      table.ect-shortcodes-tbl ul{
+        display:flex;
+        flex-wrap:wrap;
+        gap:8px;
+        align-items:center;
+        margin:0;
+        padding:0;
+        list-style:none;
+      }
+      table.ect-shortcodes-tbl li{
+        margin:0;
+        padding:0;
+        border:0;
+        background:transparent;
+        color:#1d2327;
+        font-size:13px;
+        line-height:1.5;
+      }
+      table.ect-shortcodes-tbl li:not(:has(> strong:only-child)){
+        flex:1 0 100%;
+      }
+      table.ect-shortcodes-tbl li strong{
+        display:inline-block;
+        margin-right:6px;
+        padding:2px 7px;
+        border:1px solid #dcdcde;
+        border-radius:3px;
+        background:#f6f7f7;
+        font-family:Consolas,Monaco,monospace;
+        font-size:12px;
+        font-weight:600;
+        line-height:1.6;
+      }
+      table.ect-shortcodes-tbl a{color:#2271b1}
     </style>
-
-    <h3>Shortcode Attributes</h3>
+    <script>
+    document.addEventListener("click", function (event) {
+      var button = event.target.closest(".ect-attr-copy");
+      if (!button) {
+        return;
+      }
+      var box = button.closest(".ect-attr-code");
+      var code = box ? box.querySelector("code") : null;
+      if (!code) {
+        return;
+      }
+      var text = code.textContent.replace(/\s+/g, " ").trim();
+      var markCopied = function (copied) {
+        button.textContent = copied ? "Copied" : "Copy";
+        button.classList.toggle("is-copied", copied);
+        window.setTimeout(function () {
+          button.textContent = "Copy";
+          button.classList.remove("is-copied");
+        }, 1500);
+      };
+      var copyWithSelection = function () {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.style.position = "fixed";
+        area.style.top = "0";
+        area.style.left = "0";
+        area.style.width = "1px";
+        area.style.height = "1px";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.focus();
+        area.select();
+        area.setSelectionRange(0, area.value.length);
+        var copied = false;
+        try {
+          copied = document.execCommand("copy");
+        } catch (error) {
+          copied = false;
+        }
+        document.body.removeChild(area);
+        return copied;
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () {
+          markCopied(true);
+        }).catch(function () {
+          markCopied(copyWithSelection());
+        });
+        return;
+      }
+      markCopied(copyWithSelection());
+    });
+    </script>
+    <h3 class="ect-attr-title">Shortcode Attributes</h3>
     <table class="ect-shortcodes-tbl" style="border:1px solid #ddd;">
         <tr style="border:1px solid #ddd">
             <th style="border:1px solid #ddd">Attribute</th>

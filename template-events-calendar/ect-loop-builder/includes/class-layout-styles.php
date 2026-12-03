@@ -24,6 +24,9 @@ final class ELB_Layout_Styles { // phpcs:ignore WordPress.NamingConventions.Pref
 	/** @var array<string,bool> Layout style keys already enqueued. */
 	private static array $layouts_done = [];
 
+	/** @var array<int,bool> Reusable-block IDs already scanned for layout classes. */
+	private static array $seen_refs = [];
+
 	/**
 	 * Get layout keys that have been enqueued so far in this request.
 	 *
@@ -34,18 +37,23 @@ final class ELB_Layout_Styles { // phpcs:ignore WordPress.NamingConventions.Pref
 	}
 
 	/**
-	 * Editor / canvas: any style can be inserted, so load every layout stylesheet.
+	 * Enqueue one layout stylesheet, once per request.
+	 *
+	 * @param string $key Layout key from LAYOUT_STYLES.
 	 */
-	public static function enqueue_all_layout_styles(): void {
-		foreach ( array_keys( self::LAYOUT_STYLES ) as $key ) {
-			wp_enqueue_style( 'elb-layout-' . $key );
+	private static function enqueue_layout_key( string $key ): void {
+		if ( isset( self::$layouts_done[ $key ] ) || ! isset( self::LAYOUT_STYLES[ $key ] ) ) {
+			return;
 		}
+		self::$layouts_done[ $key ] = true;
+		wp_enqueue_style( 'elb-layout-' . $key );
+		self::print_inline_after( 'elb-layout-' . $key );
 	}
 
 	/**
 	 * Enqueue the per-style stylesheet(s) whose card classes appear in $haystack.
 	 *
-	 * @param string $haystack Block className attribute or raw post/template content.
+	 * @param string $haystack Block className attribute or rendered opening tag.
 	 */
 	public static function enqueue_layout_styles_for( string $haystack ): void {
 		// Card classes (elb-card--*) and the layout's column classes (elb-card__*) both pull in its stylesheet.
@@ -58,11 +66,72 @@ final class ELB_Layout_Styles { // phpcs:ignore WordPress.NamingConventions.Pref
 			}
 			foreach ( $classes as $class ) {
 				if ( preg_match( '/(?<![\\w-])' . preg_quote( $class, '/' ) . '(?![\\w-])/', $haystack ) ) {
-					self::$layouts_done[ $key ] = true;
-					wp_enqueue_style( 'elb-layout-' . $key );
-					self::print_inline_after( 'elb-layout-' . $key );
+					self::enqueue_layout_key( $key );
 					break;
 				}
+			}
+		}
+	}
+
+	/**
+	 * Enqueue only the layouts selected in saved block content.
+	 *
+	 * Walks the parsed tree, including reusable blocks, and reads saved layout
+	 * attributes and HTML classes. Layout snapshots remain inactive.
+	 *
+	 * @param string $content Post or reusable-block content.
+	 * @param int    $depth   Recursion depth for nested reusable blocks.
+	 */
+	public static function enqueue_layouts_in_content( string $content, int $depth = 0 ): void {
+		if ( '' === $content || $depth > 5 || ! function_exists( 'parse_blocks' ) ) {
+			return;
+		}
+		if ( false === strpos( $content, 'elb/' ) && false === strpos( $content, 'wp:block' ) ) {
+			return;
+		}
+		self::enqueue_layouts_in_blocks( parse_blocks( $content ), $depth );
+	}
+
+	/**
+	 * @param array<int,array<string,mixed>> $blocks Parsed blocks.
+	 * @param int                            $depth  Recursion depth for nested reusable blocks.
+	 */
+	private static function enqueue_layouts_in_blocks( array $blocks, int $depth ): void {
+		foreach ( $blocks as $block ) {
+			if ( ! is_array( $block ) ) {
+				continue;
+			}
+			$attrs = isset( $block['attrs'] ) && is_array( $block['attrs'] ) ? $block['attrs'] : [];
+			$style = $attrs['layoutStyle'] ?? '';
+			if ( is_string( $style ) && isset( self::LAYOUT_STYLES[ $style ] ) ) {
+				self::enqueue_layout_key( $style );
+			}
+			if ( isset( $attrs['className'] ) && is_string( $attrs['className'] ) ) {
+				self::enqueue_layout_styles_for( $attrs['className'] );
+			}
+			// Older layouts may only have the card classes in their saved HTML.
+			$html = $block['innerHTML'] ?? '';
+			if ( false !== strpos( $html, 'elb-card' ) ) {
+				$tags = new WP_HTML_Tag_Processor( $html );
+				while ( $tags->next_tag() ) {
+					$classes = $tags->get_attribute( 'class' );
+					if ( is_string( $classes ) ) {
+						self::enqueue_layout_styles_for( $classes );
+					}
+				}
+			}
+			if ( 'core/block' === ( $block['blockName'] ?? '' ) && $depth < 5 ) {
+				$ref_id = isset( $attrs['ref'] ) ? (int) $attrs['ref'] : 0;
+				if ( $ref_id && ! isset( self::$seen_refs[ $ref_id ] ) ) {
+					self::$seen_refs[ $ref_id ] = true;
+					$ref    = get_post( $ref_id );
+					if ( $ref instanceof WP_Post && 'wp_block' === $ref->post_type ) {
+						self::enqueue_layouts_in_content( (string) $ref->post_content, $depth + 1 );
+					}
+				}
+			}
+			if ( ! empty( $block['innerBlocks'] ) && is_array( $block['innerBlocks'] ) ) {
+				self::enqueue_layouts_in_blocks( $block['innerBlocks'], $depth );
 			}
 		}
 	}

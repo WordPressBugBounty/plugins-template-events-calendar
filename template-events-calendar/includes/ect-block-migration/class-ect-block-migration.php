@@ -326,10 +326,7 @@ class ECT_Block_Migration {
 		wp_enqueue_style( 'elb-frontend' );
 		wp_enqueue_script( 'elb-frontend' );
 		if ( '' !== $elb_content ) {
-			ELB_Layout_Styles::enqueue_layout_styles_for( $elb_content );
-			foreach ( array_keys( ELB_Layout_Styles::LAYOUT_STYLES ) as $layout ) {
-				wp_enqueue_style( 'elb-layout-' . $layout );
-			}
+			ELB_Layout_Styles::enqueue_layouts_in_content( $elb_content );
 		}
 		if ( $has_legacy_block ) {
 			wp_enqueue_style( 'elb-layout-list-3' );

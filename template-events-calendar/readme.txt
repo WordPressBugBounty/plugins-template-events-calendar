@@ -3,9 +3,9 @@ Contributors: satindersingh, narinder-singh, coolplugins, eventscalendaraddons
 Donate link: https://donate.stripe.com/5kQdR92iBevO75WbPm6c00i
 Tags: the events calendar, shortcode, event, calendar, event calendar
 Requires at least: 5.9.0
-Tested up to: 7.1.4
+Tested up to: 7.1.5
 Requires PHP: 7.4
-Stable tag: 3.0.1
+Stable tag: 3.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -423,6 +423,11 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 
 == Changelog ==
+
+= Version 3.1.0 | 02 Dec 2026 =
+* New: Added live event previews to the Event Shortcode block in the Gutenberg editor.
+* Improved: Redesigned the Event Shortcode block settings with an enhanced interface and advanced customization options.
+* Improved: Optimized CSS loading in Events Loop Builder to load styles only for active layouts, improving performance while preserving existing designs.
 
 = Version 3.0.1 | 12 Nov 2026 =
 * Improved: Password-protected event visibility handling in shortcode, Bricks, and Events Loop Builder layouts.

@@ -63,14 +63,18 @@ if ( ! function_exists( 'csf_get_icons' ) ) {
 if ( ! function_exists( 'csf_export' ) ) {
   function csf_export() {
 
-    $nonce  = ( ! empty( $_GET[ 'nonce' ] ) ) ? sanitize_text_field( wp_unslash( $_GET[ 'nonce' ] ) ) : '';
-    $unique = ( ! empty( $_GET[ 'unique' ] ) ) ? sanitize_text_field( wp_unslash( $_GET[ 'unique' ] ) ) : '';
+    if ( ! current_user_can( 'manage_options' ) ) {
+      wp_die( esc_html__( 'You do not have permission to perform this action.', 'csf' ), '', array( 'response' => 403 ) );
+    }
+
+    $nonce  = ( isset( $_GET[ 'nonce' ] ) && is_string( $_GET[ 'nonce' ] ) ) ? sanitize_text_field( wp_unslash( $_GET[ 'nonce' ] ) ) : '';
+    $unique = ( isset( $_GET[ 'unique' ] ) && is_string( $_GET[ 'unique' ] ) ) ? wp_unslash( $_GET[ 'unique' ] ) : '';
 
     if ( ! wp_verify_nonce( $nonce, 'csf_backup_nonce' ) ) {
       die( esc_html__( 'Error: Invalid nonce verification.', 'csf' ) );
     }
 
-    if ( empty( $unique ) ) {
+    if ( 'ects_options' !== $unique ) {
       die( esc_html__( 'Error: Invalid key.', 'csf' ) );
     }
 
@@ -81,7 +85,7 @@ if ( ! function_exists( 'csf_export' ) ) {
     header('Pragma: no-cache');
     header('Expires: 0');
 
-    echo json_encode( get_option( $unique ) );
+    echo wp_json_encode( get_option( 'ects_options' ) );
 
     die();
 
@@ -100,24 +104,29 @@ if ( ! function_exists( 'csf_export' ) ) {
 if ( ! function_exists( 'csf_import_ajax' ) ) {
   function csf_import_ajax() {
 
-    $nonce  = ( ! empty( $_POST[ 'nonce' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'nonce' ] ) ) : '';
-    $unique = ( ! empty( $_POST[ 'unique' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'unique' ] ) ) : '';
-    $data   = ( ! empty( $_POST[ 'data' ] ) ) ? wp_kses_post_deep( json_decode( wp_unslash( trim( $_POST[ 'data' ] ) ), true ) ) : array();
+    if ( ! current_user_can( 'manage_options' ) ) {
+      wp_send_json_error( array( 'error' => esc_html__( 'You do not have permission to perform this action.', 'csf' ) ), 403 );
+    }
+
+    $nonce  = ( isset( $_POST[ 'nonce' ] ) && is_string( $_POST[ 'nonce' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'nonce' ] ) ) : '';
+    $unique = ( isset( $_POST[ 'unique' ] ) && is_string( $_POST[ 'unique' ] ) ) ? wp_unslash( $_POST[ 'unique' ] ) : '';
 
     if ( ! wp_verify_nonce( $nonce, 'csf_backup_nonce' ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'csf' ) ) );
     }
 
-    if ( empty( $unique ) ) {
+    if ( 'ects_options' !== $unique ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid key.', 'csf' ) ) );
     }
+
+    $data = ( isset( $_POST[ 'data' ] ) && is_string( $_POST[ 'data' ] ) ) ? json_decode( wp_unslash( $_POST[ 'data' ] ), true ) : null;
 
     if ( empty( $data ) || ! is_array( $data ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: The response is not a valid JSON response.', 'csf' ) ) );
     }
 
     // Success
-    update_option( $unique, $data );
+    update_option( 'ects_options', wp_kses_post_deep( $data ) );
 
     wp_send_json_success();
 
