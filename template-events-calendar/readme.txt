@@ -2,10 +2,10 @@
 Contributors: satindersingh, narinder-singh, coolplugins, eventscalendaraddons
 Donate link: https://donate.stripe.com/5kQdR92iBevO75WbPm6c00i
 Tags: the events calendar, shortcode, event, calendar, event calendar
-Requires at least: 5.9.0
-Tested up to: 7.1.5
+Requires at least: 6.9
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.1.0
+Stable tag: 3.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Add The Events Calendar shortcode, Gutenberg block, or Events Widget Element (Br
 == Description ==
 **[Events Shortcodes](https://eventscalendaraddons.com/plugin/events-shortcodes-pro/?utm_source=ect_plugin&utm_medium=readme&utm_campaign=get_pro&utm_content=top_description)**  extends the functionality of  **[The Events Calendar](https://stellarwp.pxf.io/tec)** plugin by adding shortcode, Gutenberg Block, and Bricks Builder component support for displaying events anywhere on your website. This [events calendar extension](https://eventscalendaraddons.com/?utm_source=ect_plugin&utm_medium=readme&utm_campaign=homepage&utm_content=top_description) allows you to insert event listings into pages, posts, landing pages, or custom sections using simple shortcode attributes or the integrated block editor interface.
 
-https://youtu.be/uL3ToWGncbM
+https://youtu.be/uL5GVCcIiEU
 
 If you are looking for **[The Events Calendar shortcode](https://eventscalendaraddons.com/doc/add-the-events-calendar-shortcode/?utm_source=ect_plugin&utm_medium=readme&utm_campaign=docs&utm_content=top_description)**, this addon provides a simple and flexible solution. It helps you present events created with The Events Calendar plugin in multiple layouts including list view, timeline format, and minimal list styles that help visitors quickly understand event schedules and details.
 
@@ -204,7 +204,7 @@ You can also display events using the block-based editor:
 * Choose a layout and style, then adjust settings in the block panel.
 * After satisfied publish or update the page and preview it.
  
-https://youtu.be/sLGIOmlNPtY
+https://youtu.be/53a8fLTC1bY
 
 = 7. Use Events Widgets Element(Bricks Builder) =
 * From your WordPress Dashboard, navigate to Pages and edit the page using Bricks Builder.
@@ -423,6 +423,12 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 
 == Changelog ==
+
+= Version 3.1.1 | 14 Dec 2026 =
+* New: Added a Copy Shortcode button to the Event Shortcode block preview in the Gutenberg editor.
+* Updated: The Bricks Builder and Events Shortcode walkthrough videos.
+* Tested upto: The Events Calendar version 6.18.6.
+* Tested upto: WordPress version 7.2.
 
 = Version 3.1.0 | 02 Dec 2026 =
 * New: Added live event previews to the Event Shortcode block in the Gutenberg editor.

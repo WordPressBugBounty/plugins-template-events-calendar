@@ -423,7 +423,7 @@ if (! class_exists('ECTSettings')) {
 										</div>
 									</div>
 									<div class="ect_video-section">
-										<iframe class="ect_events-video" width="560" height="315" src="https://www.youtube.com/embed/kOh2tZGJREA?si=MwZsTcmj73JhzhZU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+										<iframe class="ect_events-video" width="560" height="315" src="https://www.youtube.com/embed/uL5GVCcIiEU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 									</div>
 								</div>
 
@@ -495,7 +495,7 @@ if (! class_exists('ECTSettings')) {
 										</div>
 									</div>
 									<div class="ect_video-section">
-										<iframe class="ect_events-video" width="560" height="315" src="https://www.youtube.com/embed/sLGIOmlNPtY?si=QRbKWRF5UQnL5PQe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+										<iframe class="ect_events-video" width="560" height="315" src="https://www.youtube.com/embed/53a8fLTC1bY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 									</div>
 								</div>
 

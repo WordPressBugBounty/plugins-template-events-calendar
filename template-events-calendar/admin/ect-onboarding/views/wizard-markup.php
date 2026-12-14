@@ -73,7 +73,7 @@ if ( ! defined( 'ABSPATH' ) ) {
               <span class="ect-editor-option__check" aria-hidden="true"><span class="dashicons dashicons-yes"></span></span>
             </a>
 
-            <a href="#" role="button" class="ect-editor-option" data-value="shortcode" data-video-label="Events Shortcode" data-youtube-id="uL3ToWGncbM">
+            <a href="#" role="button" class="ect-editor-option" data-value="shortcode" data-video-label="Events Shortcode" data-youtube-id="uL5GVCcIiEU">
               <img src="<?php echo esc_url( $editor_icons['shortcode'] ); ?>" alt="" class="ect-editor-option__icon">
               <span class="ect-editor-option__text">
                 <span class="ect-editor-option__name">Shortcode</span>
@@ -105,7 +105,7 @@ if ( ! defined( 'ABSPATH' ) ) {
             <?php endif; ?>
 
             <?php if ( ! empty( $detected_editors['bricks'] ) ) : ?>
-            <a href="#" role="button" class="ect-editor-option" data-value="bricks" data-video-label="The Events Calendar + Bricks Builder" data-youtube-id="uL3ToWGncbM">
+            <a href="#" role="button" class="ect-editor-option" data-value="bricks" data-video-label="The Events Calendar + Bricks Builder" data-youtube-id="JCY4PyFQqGU">
               <img src="<?php echo esc_url( $editor_icons['bricks'] ); ?>" alt="" class="ect-editor-option__icon">
               <span class="ect-editor-option__text">
                 <span class="ect-editor-option__name">Bricks Builder</span>
@@ -116,7 +116,7 @@ if ( ! defined( 'ABSPATH' ) ) {
             <?php endif; ?>
 
             <?php if ( ! empty( $detected_editors['wpbakery'] ) ) : ?>
-            <a href="#" role="button" class="ect-editor-option" data-value="wpbakery" data-video-label="The Events Calendar + WPBakery" data-youtube-id="uL3ToWGncbM">
+            <a href="#" role="button" class="ect-editor-option" data-value="wpbakery" data-video-label="The Events Calendar + WPBakery" data-youtube-id="uL5GVCcIiEU">
               <img src="<?php echo esc_url( $editor_icons['wpbakery'] ); ?>" alt="" class="ect-editor-option__icon">
               <span class="ect-editor-option__text">
                 <span class="ect-editor-option__name">WPBakery</span>

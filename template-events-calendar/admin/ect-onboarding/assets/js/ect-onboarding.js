@@ -36,7 +36,8 @@
    The walkthrough video ids live on the Step-1 editor cards in the HTML
    (data-youtube-id) and are owner-canonical:
      block → 53a8fLTC1bY  (Events Loop / Loop Builder)
-     shortcode / bricks / wpbakery → uL3ToWGncbM  (Events Shortcodes & Blocks)
+     shortcode / wpbakery → uL5GVCcIiEU  (Events Shortcodes & Blocks)
+     bricks → JCY4PyFQqGU  (Events Shortcodes + Bricks Builder)
      elementor                  → 2m74nSrEo0g  (Events Widgets for Elementor)
      divi                       → Z9s-7RgxZu8  (Events Calendar Modules for Divi)
    ========================================================================= */
